@@ -208,13 +208,16 @@ One 32 GiB file pushed between two shared seedboxes in the same data centre (HDD
 |---|---:|---:|---|---|
 | **Hopsync 1.3** | **3 m 31 s** | **155 MiB/s** | 69 % / 8 % | 90 % |
 | `dd \| ssh \| dd`, 16 MiB blocks | 4 m 25 s | 124 MiB/s | 65 % / 11 % | 62 % |
-| rclone 1.53 (SFTP) | 9 m 11 s | 60 MiB/s | 38 % / 10 % | 32 % |
+| rclone 1.53 (SFTP)¹ | 9 m 11 s | 60 MiB/s | 38 % / 10 % | 32 % |
 | Hopsync 1.2 | 15 m 30 s | 35 MiB/s | 72 % / 47 % | 22 % |
 
 Hopsync 1.3 keeps the source disk about as busy as 1.2 did, but streams instead of seeking, so it
 moves 4.4 times as much data. The destination disk is now the limit. Peak memory was 162 MB.
 [Results and method](docs/benchmarks/2026-11-09-hdd-after/README.md) ·
 [Analysis and design](docs/plans/2026-11-08-hdd-throughput-plan.md) · [Scripts](benches/hdd)
+
+¹ rclone 1.53 was released in 2020. A current rclone has not been measured on these boxes yet, so
+that row may understate what rclone does today.
 
 ### Over a 200 ms link
 
@@ -390,8 +393,9 @@ Hopsync holds SSH credentials for every server it reaches, so these are hard rul
 - Dependencies are pinned by `Cargo.lock` and `pnpm-lock.yaml`. npm install scripts are off, and npm
   packages under 14 days old are refused.
 
-Hopsync has no built-in TLS yet. Keep it on loopback behind an SSH tunnel, or put a TLS reverse proxy
-in front and use `--secure-cookies`.
+The web UI serves HTTPS itself, TLS 1.3 only, with a self-signed certificate or your own (see
+[Install](#install)). If you put a reverse proxy in front instead, keep Hopsync on loopback and use
+`--secure-cookies`.
 
 Every review so far was done by the people and tools that built the code, so none is independent.
 Read them here: [engine](docs/phase1/security-review.md), [daemon](docs/phase2/security-review.md),
@@ -408,10 +412,12 @@ Read them here: [engine](docs/phase1/security-review.md), [daemon](docs/phase2/s
 | Web UI | Done |
 | CI and release binaries (x86_64, aarch64, armv7) | Done |
 | One-line install and `hopsync setup`, with or without root | Done |
-| Built-in TLS, fuzzing | Not started |
+| Built-in TLS for the web UI | Done |
+| Fuzzing | Not started |
 | Packages (`.deb`, AUR, Docker) | Not started |
 | Independent security review | Not started |
-| Comparison with rclone on hard-drive seedboxes | Done |
+| Comparison with rclone 1.53 on hard-drive seedboxes | Done |
+| Same comparison with a current rclone | Not started |
 | Comparison with `rsync` and `lftp`, and on the 200 ms link | Not started |
 
 Known limits today:
