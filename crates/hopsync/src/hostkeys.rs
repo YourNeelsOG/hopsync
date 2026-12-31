@@ -1,4 +1,4 @@
-//! SSH host-key pinning (plan.md §7, CLAUDE.md §3).
+//! SSH host-key pinning (plan.md §7, AGENTS.md §3).
 //!
 //! Hopsync keeps its own known_hosts file, separate from `~/.ssh`, in OpenSSH format so it stays
 //! readable. A host key is either pinned (`Trusted`), never seen (`Unknown`: refuse until the user

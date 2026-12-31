@@ -210,7 +210,7 @@ pub async fn serve(
         );
     }
     if svc.auth.needs_setup() {
-        // The token itself never goes to the log (CLAUDE.md §3).
+        // The token itself never goes to the log (AGENTS.md §3).
         eprintln!(
             "hopsync: first start: open {url} and set the admin password with the setup token in {}",
             svc.setup_token_file().display()

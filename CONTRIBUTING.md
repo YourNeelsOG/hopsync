@@ -59,8 +59,8 @@ CI runs these checks on every pull request, along with the browser tests.
 ## Project rules
 
 - **Research before you choose.** Compare at least two options before you add a dependency. Check
-  its maintenance, RustSec advisories, license and size. Record the decision in the
-  [Decision log](plan.md#10-decision-log).
+  its maintenance, RustSec advisories, license and size. Give the decision and
+  its reason in the pull request description.
 - **List the edge cases first.** Consider network drops, a full disk, permission errors, changed
   source files, odd file names, symlinks, huge trees, empty files, restarts during a job and hostile
   servers.
