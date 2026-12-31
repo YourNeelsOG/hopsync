@@ -1,4 +1,4 @@
-//! Fixed-size buffer pool with backpressure (plan.md §6.2, CLAUDE.md §4).
+//! Fixed-size buffer pool with backpressure (plan.md §6.2, AGENTS.md §4).
 //!
 //! At most `count` buffers of `size` bytes ever exist, so transfer memory is capped at
 //! `count * size` no matter how many lanes or files are active. `acquire` waits when all are in use.

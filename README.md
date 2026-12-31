@@ -431,17 +431,12 @@ Known limits today:
 - Symlinks are skipped and reported.
 - There is one admin account.
 
-The roadmap and every design decision with its reason are in [plan.md](plan.md).
-
 ## Documentation
 
 | Topic | Where |
 |---|---|
-| Design, roadmap and decision log | [plan.md](plan.md) |
 | Benchmark method and results | [docs/phase1/benchmarks.md](docs/phase1/benchmarks.md) |
 | Hard-drive throughput: analysis, design and results | [docs/plans/2026-11-08-hdd-throughput-plan.md](docs/plans/2026-11-08-hdd-throughput-plan.md) |
-| Research on SSH libraries and link behavior | [docs/phase0](docs/phase0) |
-| UX study of rclone, rsync, lsyncd and FileZilla | [docs/research/ux-study.md](docs/research/ux-study.md) |
 
 ## Development
 
@@ -470,7 +465,7 @@ flowchart LR
 Create your branch from `dev`, and use `dev` as the base branch of your pull request. Research before
 choosing a dependency, list edge cases before coding, add a test with every bug fix, and treat
 security and the performance budget as features. The steps and checks are in
-[CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](CONTRIBUTING.md). Coding agents also follow [AGENTS.md](AGENTS.md).
 
 ## License
 

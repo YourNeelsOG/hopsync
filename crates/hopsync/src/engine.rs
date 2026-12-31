@@ -329,7 +329,7 @@ pub struct TreeReport {
 
 #[derive(Debug)]
 pub enum Problem {
-    /// Symlinks are skipped, never followed (CLAUDE.md §3: paths stay inside their roots).
+    /// Symlinks are skipped, never followed (AGENTS.md §3: paths stay inside their roots).
     Symlink,
     /// Sockets, FIFOs and devices.
     Special,

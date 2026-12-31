@@ -1,4 +1,4 @@
-//! Local positional I/O with page-cache discipline (plan.md §6.3, CLAUDE.md §4).
+//! Local positional I/O with page-cache discipline (plan.md §6.3, AGENTS.md §4).
 //!
 //! - Reads use `pread`, then `fadvise(DONTNEED)` on the range just read, so a 50 GB push does not
 //!   evict the seedbox's working set (for example the torrent client's hot pieces).
